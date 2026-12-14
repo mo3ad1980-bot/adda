@@ -233,6 +233,38 @@ body,h1,h2,h3,.kpi b,.rest b,.big,.nm{font-family:'Cairo',Tahoma,sans-serif!impo
 .qr .go{min-height:48px;min-width:96px;padding:0 22px;font-size:17px;font-weight:800;border-radius:14px;flex:none}.addr{margin-top:12px;background:transparent!important;border:1.5px dashed var(--line);color:var(--ink);font-weight:700}
 .setup{display:block;background:var(--fill);border-radius:12px;padding:8px 12px 4px;margin:8px 0 12px;cursor:text}.setup .sl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.setup .sl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.setup .note{padding:2px 0 6px;min-height:30px;font-size:16px}
 .tabs button[aria-current=page],.nb.red{color:var(--grt)!important}
+
+:root{--ease:cubic-bezier(.32,.72,0,1);--easeout:cubic-bezier(.4,0,1,1)}
+.over{transition:background-color .4s ease}
+.over>.sheet{animation:none!important;transition:transform .5s var(--ease);will-change:transform}
+.over.pre,.over.out{background-color:rgba(0,0,0,0)}
+.over.pre>.sheet{transform:translateY(100%)}
+.over.out>.sheet{transform:translateY(100%);transition:transform .34s var(--easeout)}
+.over.drag>.sheet{transition:none}
+.over>.sheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 2px;flex:none}
+#dlg{transition:background-color .25s ease}
+#dlg .box{transition:transform .4s var(--ease),opacity .22s ease}
+#dlg.pre .box{transform:scale(1.12);opacity:0}
+#dlg.out .box{transform:scale(.96);opacity:0;transition:transform .2s ease,opacity .18s ease}
+.rest{transition:transform .5s var(--ease)}
+.rest.pre,.rest.out{transform:translate(-50%,calc(100% + 40px))}
+.rest.out{transition:transform .3s var(--easeout)}
+.mini{transition:transform .5s var(--ease),opacity .3s ease}
+.mini.pre,.mini.out{transform:translate(-50%,30px) scale(.94);opacity:0}
+.toast{transform:translate(-50%,-24px) scale(.96);transition:opacity .25s ease,transform .45s var(--ease)}
+.toast.on{transform:translate(-50%,0) scale(1)}
+.cheer{transition:transform .55s cubic-bezier(.2,1.35,.4,1)!important}
+.btn,.ib,.nb,.chk,.rest button,.tabs button,.qr{transition:transform .2s var(--ease),background-color .2s ease}
+.btn:active,.ib:active,.nb:active,.rest button:active,.tabs button:active{transform:scale(.95)}
+.qr:active{transform:scale(.985)}
+.chk.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+#view.vin>*{animation:vin .45s var(--ease) both}
+#view.vin>*:nth-child(2){animation-delay:.03s}#view.vin>*:nth-child(3){animation-delay:.06s}#view.vin>*:nth-child(4){animation-delay:.09s}#view.vin>*:nth-child(n+5){animation-delay:.12s}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.snw{position:relative;display:inline-block;vertical-align:middle}.crown{position:absolute;top:-15px;left:calc(50% - 9px);width:18px;height:18px;transform-origin:50% 100%;fill:#F5B800;stroke:light-dark(#fff,#121212);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}.crown.in{animation:crownIn .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes crownIn{from{transform:scale(0) rotate(-25deg)}}
 .top h1{display:flex;align-items:center;gap:8px;font-weight:900}
 .top h1::before{content:"";width:22px;height:28px;background:#FF4A14;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><polygon points="36,0 60,0 24,130 0,130"/><polygon points="76,0 100,0 64,130 40,130"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><polygon points="36,0 60,0 24,130 0,130"/><polygon points="76,0 100,0 64,130 40,130"/></svg>') center/contain no-repeat}
 </style></head>
@@ -456,6 +488,8 @@ function drawChart(){const fig=$('#fig');if(!fig)return;const s=fig.querySelecto
 
 function lastNote(id){for(const w of S.workouts){const x=w.ex.find(y=>y.e===id&&y.note);if(x)return x.note}return ''}
 function prevEx(id){for(const w of S.workouts){const x=w.ex.find(y=>y.e===id);if(x)return x}return null}
+let prJ=-1;const crSeen=new Set();function crown(key){const f=!crSeen.has(key);crSeen.add(key);return CROWN.replace('class="crown"','class="crown'+(f?' in':'')+'"')}const CROWN='<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+function histBest(id){let b=0;for(const o of S.workouts){if(o.sm)continue;const y=o.ex.find(z=>z.e===id);if(!y)continue;for(const z of y.s)if(z[2]!=='w')b=Math.max(b,+z[0]||0)}return b}
 function prCheck(x,j){const E=ex(x.e),st=x.s[j],w=+st.w;if(E.t===2||st.k==='w'||!(w>0))return;
   let best=0,last=0;for(const o of S.workouts){if(o.sm)continue;const y=o.ex.find(z=>z.e===x.e);if(!y)continue;const top=Math.max(0,...y.s.filter(z=>z[2]!=='w').map(z=>z[0]));if(!last)last=top;best=Math.max(best,top)}
   const sess=Math.max(0,...x.s.filter((z,k)=>k!==j&&z.d&&z.k!=='w').map(z=>+z.w||0));if(w<=sess||!best)return;
@@ -487,7 +521,7 @@ function exBlock(x,i){const E=ex(x.e),px=prevEx(x.e),pv=px&&px.s,ssc=x.ss?ssColo
   <div class="exbar"><button class="pill" data-act="exRest" data-i="${i}">راحة: <b class="num">${restTxt(restOf(x))}</b></button>${canPlates(E)?`<button class="pill" data-act="plates" data-i="${i}">حاسبة الأقراص</button>`:''}</div>
   <label class="setup"><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>إعدادات الجهاز</span><textarea class="note" rows="1" data-i="${i}" data-f="note" placeholder="${notePh(E)}" aria-label="إعدادات الجهاز، ${esc(E.n)}">${esc(x.note||'')}</textarea></label>
   <table class="sets"><thead><tr><th>#</th><th>السابق</th><th>${E.t?'+كجم':'كجم'}</th><th>${E.t===2?'ثانية':'عدات'}</th><th><span class="vh">تم</span></th></tr></thead><tbody>
-  ${x.s.map((s,j)=>{const p=pv&&pv[j],k=s.k||'';if(!k)n++;return `<tr class="${s.d?'d':''}"><td><button class="sk k${k||'n'}" data-act="kind" data-i="${i}" data-j="${j}" aria-label="نوع المجموعة: ${KT[k][1]}">${k?KT[k][0]:n}</button></td><td class="prev num" dir="ltr">${p?nf(p[0])+'×'+p[1]:'—'}</td><td><input inputmode="decimal" class="num" data-i="${i}" data-j="${j}" data-f="w" value="${esc(s.w)}" placeholder="${p?nf(p[0]):''}" aria-label="الوزن، مجموعة ${j+1}"></td><td><input inputmode="numeric" class="num" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="${p?p[1]:''}" aria-label="العدات، مجموعة ${j+1}"></td><td><button class="chk" data-act="tick" data-i="${i}" data-j="${j}" aria-pressed="${s.d}" aria-label="خلصت المجموعة ${j+1}">${CHK}</button></td></tr>`}).join('')}
+  ${(()=>{const hb=E.t===2?0:histBest(x.e);let top=-1,tw=0;x.s.forEach((z,q)=>{const w=+z.w||0;if(z.d&&z.k!=='w'&&w>tw){tw=w;top=q}});prJ=hb>0&&tw>hb?top:-1;return ''})()}${x.s.map((s,j)=>{const p=pv&&pv[j],k=s.k||'';if(!k)n++;return `<tr class="${s.d?'d':''}${j===prJ?' pr':''}"><td class="sn"><span class="snw"><button class="sk k${k||'n'}" data-act="kind" data-i="${i}" data-j="${j}" aria-label="نوع المجموعة: ${KT[k][1]}${j===prJ?'، وزن جديد':''}">${k?KT[k][0]:n}</button>${j===prJ?crown(x.e+':'+j+':'+s.w):''}</span></td><td class="prev num" dir="ltr">${p?nf(p[0])+'×'+p[1]:'—'}</td><td><input inputmode="decimal" class="num" data-i="${i}" data-j="${j}" data-f="w" value="${esc(s.w)}" placeholder="${p?nf(p[0]):''}" aria-label="الوزن، مجموعة ${j+1}"></td><td><input inputmode="numeric" class="num" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="${p?p[1]:''}" aria-label="العدات، مجموعة ${j+1}"></td><td><button class="chk" data-act="tick" data-i="${i}" data-j="${j}" aria-pressed="${s.d}" aria-label="خلصت المجموعة ${j+1}">${CHK}</button></td></tr>`}).join('')}
   </tbody></table><div class="exf"><button class="btn sm ghost" data-act="addSet" data-i="${i}">+ مجموعة</button>${x.s.length>1?`<button class="btn sm ghost" data-act="rmSet" data-i="${i}" style="color:var(--mute)">− آخر مجموعة</button>`:''}</div></section>`}
 function exMenu(i){const a=S.active,x=a.ex[i],E=ex(x.e),nx=a.ex[i+1];
   modal(`<div class="shd"><h2>${esc(E.n)}</h2><button class="xbtn" data-act="closeM" aria-label="سكّر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="acts col">
@@ -600,7 +634,7 @@ async function trSteps(id){const E=ex(id),b0=$('#steps');if(!b0)return;b0.innerH
   catch(e){const b=$('#steps');if(b&&b.dataset.id===id)b.innerHTML='<p class="sub">ما قدرنا نترجمها الحين. هذي الخطوات بالإنجليزي:</p><div dir="ltr">'+olSteps(en)+'</div>'}}
 
 function modal(h){$('#mS').innerHTML=h;$('#mO').hidden=false}
-function closeM(){$('#mO').hidden=true;$('#mS').innerHTML=''}
+function closeM(){$('#mO').hidden=true;setTimeout(()=>{if($('#mO').hidden)$('#mS').innerHTML=''},400)}
 function ask(msg,yes,no){return new Promise(res=>{const d=$('#dlg');$('#dlgM').textContent=msg;$('#dlgY').textContent=yes;$('#dlgN').textContent=no||'رجوع';d.hidden=false;
   const done=v=>{d.hidden=true;$('#dlgY').onclick=$('#dlgN').onclick=null;res(v)};$('#dlgY').onclick=()=>done(true);$('#dlgN').onclick=()=>done(false);$('#dlgN').focus()})}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
@@ -663,7 +697,7 @@ document.addEventListener('click',async e=>{
   const t=e.target;if(t.id==='mO'){closeM();return}if(t.id==='pkO'){$('#pkO').hidden=true;return}
   const b=t.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,i=+b.dataset.i,j=+b.dataset.j;
   switch(a){
-    case 'tab':tab=b.dataset.tab;if(tab==='me'){subPlayers();pubStats()}renderAll();window.scrollTo(0,0);break;
+    case 'tab':tab=b.dataset.tab;if(tab==='me'){subPlayers();pubStats()}renderAll();{const v=$('#view');v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin')}window.scrollTo(0,0);break;
     case 'progSub':progSub=b.dataset.v;renderAll();break;
     case 'chTab':chTab=b.dataset.v;renderAll();break;
     case 'chM':chM=b.dataset.v;renderAll();break;
@@ -758,6 +792,36 @@ renderAll();
 if(S.active)renderMini();
 setInterval(tick,500);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const H=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');
+function motion(el,ms){let want=el.hasAttribute('hidden'),t=0;
+  Object.defineProperty(el,'hidden',{configurable:true,get(){return want},set(v){v=!!v;if(v===want)return;want=v;clearTimeout(t);
+    if(RM.matches){H.set.call(el,v);el.classList.remove('pre','out');return}
+    if(!v){el.classList.remove('out');el.classList.add('pre');H.set.call(el,false);void el.offsetWidth;requestAnimationFrame(()=>el.classList.remove('pre'))}
+    else{el.classList.add('out');t=setTimeout(()=>{if(want){H.set.call(el,true);el.classList.remove('out')}},ms)}}})}
+[['#wkO',340],['#mO',340],['#pkO',340],['#dlg',200],['#rest',300],['#mini',300]].forEach(([q,ms])=>{const el=document.querySelector(q);if(el)motion(el,ms)});
+/* drag a sheet down to close it */
+const closers={wkO:()=>minWk(),mO:()=>closeM(),pkO:()=>{document.querySelector('#pkO').hidden=true}};
+let d=null;
+document.addEventListener('touchstart',e=>{const sh=e.target.closest('.over>.sheet');if(!sh)return;const ov=sh.parentElement;if(!closers[ov.id])return;
+  const r=sh.getBoundingClientRect(),y=e.touches[0].clientY;const head=e.target.closest('.wkh,.shd');
+  if(sh.scrollTop>0&&!head)return;if(!head&&y-r.top>64&&sh.scrollTop>0)return;
+  d={sh,ov,y0:y,t0:performance.now(),dy:0,on:false,head:!!head||y-r.top<=64}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!d)return;const dy=e.touches[0].clientY-d.y0;
+  if(!d.on){if(dy<6){if(dy<-6)d=null;return}if(!d.head&&d.sh.scrollTop>0){d=null;return}d.on=true;d.ov.classList.add('drag')}
+  d.dy=Math.max(0,dy);d.sh.style.transform='translateY('+d.dy+'px)';d.ov.style.backgroundColor='rgba(0,0,0,'+(0.45*Math.max(0,1-d.dy/600))+')';if(e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchend',()=>{if(!d)return;const x=d;d=null;if(!x.on)return;
+  const v=x.dy/Math.max(1,performance.now()-x.t0);x.ov.classList.remove('drag');x.sh.style.transform='';x.ov.style.backgroundColor='';
+  if(x.dy>140||v>.6){closers[x.ov.id]();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}
+  else{x.sh.animate([{transform:'translateY('+x.dy+'px)'},{transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'})}});
+/* pop the tick when a set is completed */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tick]');if(!b)return;const i=b.dataset.i,j=b.dataset.j;
+  requestAnimationFrame(()=>{const n=document.querySelector('.chk[data-i="'+i+'"][data-j="'+j+'"]');if(n&&n.getAttribute('aria-pressed')==='true')n.classList.add('pop')})});
 }
 </script>
 </body>
