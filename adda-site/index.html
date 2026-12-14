@@ -224,7 +224,7 @@ h1,h2,h3,.kpi b,.rest b,.big,.nm{font-family:-apple-system,"SF Arabic","Readex P
 </style>
 <link rel="stylesheet" href="fonts/cairo.css">
 <style>
-:root{--red:light-dark(#0E3B3A,#2E9A8F);--blue:#FF4A14;--done:light-dark(#fde3d9,#3a2117);--tint:rgba(255,74,20,.14);--tintc:light-dark(#c2370c,#ff7a50);
+:root{--red:#0E3B3A;--grt:light-dark(#0E3B3A,#6FBFB4);--blue:#FF4A14;--done:light-dark(#fde3d9,#3a2117);--tint:rgba(255,74,20,.14);--tintc:light-dark(#c2370c,#ff7a50);
 --ink:light-dark(#121212,#F3F1EC);--app:light-dark(#E7E3D9,#121212);--card:light-dark(#F3F1EC,#1D1D1B);--bg:light-dark(#E7E3D9,#121212);--fill:light-dark(#E2DDD2,#2A2A27);--line:light-dark(#D6D1C5,#33332F);--glass:light-dark(rgba(231,227,217,.88),rgba(18,18,18,.85))}
 body,h1,h2,h3,.kpi b,.rest b,.big,.nm{font-family:'Cairo',Tahoma,sans-serif!important}
 .hero{background:#0E3B3A!important;color:#F3F1EC}
@@ -232,6 +232,7 @@ body,h1,h2,h3,.kpi b,.rest b,.big,.nm{font-family:'Cairo',Tahoma,sans-serif!impo
 [style*="color:var(--red)"]{color:#E0401A!important}.dn{color:#E0401A!important}
 .qr .go{min-height:48px;min-width:96px;padding:0 22px;font-size:17px;font-weight:800;border-radius:14px;flex:none}.addr{margin-top:12px;background:transparent!important;border:1.5px dashed var(--line);color:var(--ink);font-weight:700}
 .setup{display:block;background:var(--fill);border-radius:12px;padding:8px 12px 4px;margin:8px 0 12px;cursor:text}.setup .sl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.setup .sl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.setup .note{padding:2px 0 6px;min-height:30px;font-size:16px}
+.tabs button[aria-current=page],.nb.red{color:var(--grt)!important}
 .top h1{display:flex;align-items:center;gap:8px;font-weight:900}
 .top h1::before{content:"";width:22px;height:28px;background:#FF4A14;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><polygon points="36,0 60,0 24,130 0,130"/><polygon points="76,0 100,0 64,130 40,130"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><polygon points="36,0 60,0 24,130 0,130"/><polygon points="76,0 100,0 64,130 40,130"/></svg>') center/contain no-repeat}
 </style></head>
@@ -480,7 +481,7 @@ function renderWk(){const a=S.active;if(!a)return;const box=$('#wkS'),sc=box.scr
   ${a.ex.map(exBlock).join('')||empty('ضيف أول تمرين','اختار من المكتبة أو ضيف تمرينك الخاص')}
   <button class="btn blue wide" data-act="addEx" style="margin-top:8px">+ ضيف تمرين</button>${a.ex.length>1?'<button class="btn wide" data-act="order" style="margin-top:10px">رتّب التمارين</button>':''}<button class="btn wide" style="margin-top:10px;color:var(--red)" data-act="discW">كنسل التمرين</button><div style="height:110px"></div>`;
   box.scrollTop=sc}
-function notePh(E){return E.eq==='cable'?'ارتفاع الكيبل… مثل: رقم 8':E.eq==='machine'?'إعداد الجهاز… مثل: المقعد على رقم 4':(E.eq==='db'||E.eq==='bar')?'درجة الكرسي أو مكانك… مثل: الكرسي على 30°':'اكتب أي شي تبي تتذكره المرة الجاية'}
+function notePh(E){return E.eq==='cable'?'مثل: الكيبل على رقم 8':E.eq==='machine'?'مثل: المقعد على رقم 4':(E.eq==='db'||E.eq==='bar')?'مثل: الكرسي على 30°':'اكتب اللي تبي تتذكره'}
 function exBlock(x,i){const E=ex(x.e),px=prevEx(x.e),pv=px&&px.s,ssc=x.ss?ssColor(x.ss):'';let n=0;if(x.note===undefined){const ln=lastNote(x.e);if(ln)x.note=ln}
   return `<section class="ex${x.ss?' ss':''}"${x.ss?` style="--ssc:${ssc}"`:''}>${x.ss?'<span class="sstag">سوبر ست</span>':''}<div class="exh"><button class="thb" data-act="info" data-id="${esc(E.id)}" aria-label="طريقة ${esc(E.n)}">${thumb(E)}</button><div style="flex:1"><h3>${esc(E.n)}</h3><span class="en">${MU[E.m][0]} · ${EQ[E.eq]}</span></div><button class="btn sm more" data-act="exMenu" data-i="${i}" aria-label="خيارات ${esc(E.n)}">⋯</button></div>
   <div class="exbar"><button class="pill" data-act="exRest" data-i="${i}">راحة: <b class="num">${restTxt(restOf(x))}</b></button>${canPlates(E)?`<button class="pill" data-act="plates" data-i="${i}">حاسبة الأقراص</button>`:''}</div>
