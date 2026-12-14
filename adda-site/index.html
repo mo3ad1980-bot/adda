@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عدّه — سجل التمارين</title>
-<meta name="theme-color" content="#121417">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E7E3D9"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1A19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -222,7 +222,19 @@ h1,h2,h3,.kpi b,.rest b,.big,.nm{font-family:-apple-system,"SF Arabic","Readex P
 .drow,.rrow,.lbr,.qr,.ro td{border-bottom-width:.5px}
 @media(prefers-reduced-motion:reduce){.tg input,.tg input::before{transition:none}}
 </style>
-</head>
+<link rel="stylesheet" href="fonts/cairo.css">
+<style>
+:root{--red:light-dark(#0E3B3A,#2E9A8F);--blue:#FF4A14;--done:light-dark(#fde3d9,#3a2117);--tint:rgba(255,74,20,.14);--tintc:light-dark(#c2370c,#ff7a50);
+--ink:light-dark(#121212,#F3F1EC);--app:light-dark(#E7E3D9,#0B1A19);--card:light-dark(#F3F1EC,#132826);--bg:light-dark(#E7E3D9,#0B1A19);--fill:light-dark(#E2DDD2,#1c3532);--line:light-dark(#D6D1C5,#24403c);--glass:light-dark(rgba(231,227,217,.88),rgba(11,26,25,.85))}
+body,h1,h2,h3,.kpi b,.rest b,.big,.nm{font-family:'Cairo',Tahoma,sans-serif!important}
+.hero{background:#0E3B3A!important;color:#F3F1EC}
+.days i.on{background:#FF4A14!important}.days .td i{box-shadow:0 0 0 2px #0E3B3A,0 0 0 3.5px #FF4A14!important}.days .td i:not(.on){box-shadow:0 0 0 2px #0E3B3A,0 0 0 3.5px #6f8f8b!important}.days i:not(.on){background:#24504d!important}.hero .hl{color:#b9cbc8}
+[style*="color:var(--red)"]{color:#E0401A!important}.dn{color:#E0401A!important}
+.qr .go{min-height:48px;min-width:96px;padding:0 22px;font-size:17px;font-weight:800;border-radius:14px;flex:none}.addr{margin-top:12px;background:transparent!important;border:1.5px dashed var(--line);color:var(--ink);font-weight:700}
+.setup{display:block;background:var(--fill);border-radius:12px;padding:8px 12px 4px;margin:8px 0 12px;cursor:text}.setup .sl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}.setup .sl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.setup .note{padding:2px 0 6px;min-height:30px;font-size:16px}
+.top h1{display:flex;align-items:center;gap:8px;font-weight:900}
+.top h1::before{content:"";width:22px;height:28px;background:#FF4A14;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><polygon points="36,0 60,0 24,130 0,130"/><polygon points="76,0 100,0 64,130 40,130"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><polygon points="36,0 60,0 24,130 0,130"/><polygon points="76,0 100,0 64,130 40,130"/></svg>') center/contain no-repeat}
+</style></head>
 <body>
 <div id="app">
   <header class="top"><h1 id="ttl">عدّه</h1><button class="ib" data-act="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -279,7 +291,21 @@ const CREDIT='<p class="credit" dir="ltr">Exercise data by <a href="https://repd
 const hasSample=()=>S.workouts.some(w=>w.sm)||S.routines.some(r=>r.sm);
 
 function DEF(){return{v:1,at:0,touched:false,routines:[],workouts:[],custom:[],set:{rest:90,hijri:true},active:null}}
-function norm(o){const d=DEF();o=o&&typeof o==='object'?o:{};const A=x=>Array.isArray(x)?x:[];const n={v:1,at:+o.at||0,touched:!!o.touched,routines:A(o.routines),workouts:A(o.workouts).sort((a,b)=>b.start-a.start),custom:A(o.custom),set:Object.assign(d.set,o.set||{}),active:o.active&&Array.isArray(o.active.ex)?o.active:null,ch:o.ch&&typeof o.ch==='object'?{on:!!o.ch.on,nick:String(o.ch.nick||'').slice(0,20)}:{on:false,nick:''},friends:A(o.friends).filter(x=>typeof x==='string').slice(0,200)};for(const w of n.workouts.concat(n.routines,n.active?[n.active]:[]))for(const x of w.ex||[])x.e=mig(x.e);return n}
+function norm(o){const d=DEF();o=o&&typeof o==='object'?o:{};const A=x=>Array.isArray(x)?x:[];const n={v:1,at:+o.at||0,touched:!!o.touched,routines:A(o.routines),workouts:A(o.workouts).sort((a,b)=>b.start-a.start),custom:A(o.custom),set:Object.assign(d.set,o.set||{}),active:o.active&&Array.isArray(o.active.ex)?o.active:null,ch:o.ch&&typeof o.ch==='object'?{on:!!o.ch.on,nick:String(o.ch.nick||'').slice(0,20)}:{on:false,nick:''},friends:A(o.friends).filter(x=>typeof x==='string').slice(0,200)};clean(n);for(const w of n.workouts.concat(n.routines,n.active?[n.active]:[]))for(const x of w.ex||[])x.e=mig(x.e);return n}
+const cNum=(v,mn,mx,d)=>{v=+v;return Number.isFinite(v)?Math.min(mx,Math.max(mn,v)):d};
+const cStr=(v,m)=>typeof v==='string'?v.slice(0,m):(typeof v==='number'&&Number.isFinite(v)?String(v):'');
+const cKind=k=>k==='w'||k==='d'||k==='f'?k:'';
+const cSS=v=>v==null||v===false||v===''?null:(String(v).replace(/[^\w-]/g,'').slice(0,24)||null);
+function cEx(x,kind){if(!x||typeof x!=='object')return null;const e=cStr(x.e,80);if(!e)return null;const o={e};
+  if(kind==='r'){o.n=Math.round(cNum(x.n,1,30,3))}
+  else if(kind==='w'){o.s=(Array.isArray(x.s)?x.s:[]).filter(Array.isArray).slice(0,60).map(z=>{const k=cKind(z[2]),a=[cNum(z[0],-1000,10000,0),cNum(z[1],0,100000,0)];if(k)a.push(k);return a})}
+  else{o.s=(Array.isArray(x.s)?x.s:[]).slice(0,60).map(z=>{z=z&&typeof z==='object'?z:{};return{w:cStr(z.w,12).replace(/[^0-9.,\-]/g,''),r:cStr(z.r,12).replace(/[^0-9.,]/g,''),d:!!z.d,k:cKind(z.k)}})}
+  if(x.note!=null)o.note=cStr(x.note,300);if(x.rest!=null&&x.rest!=='')o.rest=cNum(x.rest,0,3600,null);o.ss=cSS(x.ss);if(o.ss==null)delete o.ss;if(kind==='a'&&o.ss==null)o.ss=null;if(o.rest==null&&kind!=='a')delete o.rest;if(kind==='a'&&o.rest===undefined)o.rest=null;return o}
+function cBlock(w,kind){if(!w||typeof w!=='object')return null;const o=Object.assign({},w);o.name=cStr(w.name,80);if('id' in w)o.id=cStr(w.id,60);if('rid' in w)o.rid=w.rid==null?null:cStr(w.rid,60);
+  if('start' in w)o.start=cNum(w.start,0,1e14,Date.now());if('end' in w)o.end=cNum(w.end,0,1e14,o.start||0);o.ex=(Array.isArray(w.ex)?w.ex:[]).map(x=>cEx(x,kind)).filter(Boolean);return o}
+function clean(n){n.workouts=n.workouts.map(w=>cBlock(w,'w')).filter(Boolean);n.routines=n.routines.map(r=>cBlock(r,'r')).filter(Boolean);if(n.active)n.active=cBlock(n.active,'a');
+  n.custom=n.custom.filter(c=>c&&typeof c==='object'&&/^c_[\w-]{1,60}$/.test(c.id)).map(c=>({id:c.id,n:cStr(c.n,60)||'تمرين',m:MU[c.m]?c.m:Object.keys(MU)[0],eq:EQ[c.eq]?c.eq:'other',t:[0,1,2].includes(+c.t)?+c.t:0}));
+  n.set.rest=cNum(n.set.rest,0,3600,90);n.set.hijri=!!n.set.hijri;if('name' in n.set)n.set.name=cStr(n.set.name,24);n.at=cNum(n.at,0,1e14,0)}
 function sample(){
   const s=DEF(),R={push:['دفع — صدر وأكتاف وتراي',[['bench',60,[10,8,8],2.5],['incline',40,[10,10,8],2.5],['lateral',8,[12,12,12],1],['pushdown',25,[12,12,10],2.5]]],
   pull:['سحب — ظهر وباي',[['deadlift',100,[5,5,5],5],['pulldown',50,[10,10,8],2.5],['seatedrow',45,[10,10,10],2.5],['bbcurl',25,[10,10,8],2.5]]],
@@ -393,9 +419,10 @@ function vHome(){const now=Date.now(),w7=S.workouts.filter(w=>now-w.start<7*DAY)
   return (hasSample()?`<div class="note"><span>ذي بيانات تجريبية بس عشان تشوف الشكل.</span><button class="btn sm" data-act="clearSample">امسحها</button></div>`:'')+
   `<section class="hero"><div class="hl"><span>أسبوعك</span><span>${esc(dateLine(now))}</span></div>${barbell(w7.length)}
   <div class="kpis"><div class="kpi"><b class="num">${w7.length}</b><span>تمرين</span></div><div class="kpi"><b class="num">${nf(v7)}</b><span>كيلو رفعتها</span></div><div class="kpi"><b class="num">${streak()}</b><span>أسبوع ورا أسبوع</span></div></div><div class="days">${days}</div></section>
-  <button class="btn pri wide" data-act="start">${S.active?'كمّل تمرينك':'نبدأ تمرين'}</button>
-  ${S.routines.length?`<h2 class="mh">وش بتلعب اليوم؟</h2><div class="grp">`+S.routines.map((r,ri)=>`<div class="qr"><span class="ic${ri%2?' b':''}" aria-hidden="true">${esc((r.name||'ع').trim().charAt(0))}</span><div><b>${esc(r.name)}</b><span class="sub">${r.ex.length} تمارين · ${r.ex.reduce((a,x)=>a+x.n,0)} مجموعة</span></div><button class="btn sm blue" data-act="startR" data-id="${esc(r.id)}">ابدأ</button></div>`).join('')+'</div>':''}
-  ${last?`<h2 class="mh">آخر مرة لعبت</h2>`+wCard(last):''}`}
+  ${S.active?`<button class="btn pri wide" data-act="start">كمّل تمرينك</button>`:''}
+  <h2 class="mh">يرجى اختيار روتين اليوم</h2>${S.routines.length?`<div class="grp">`+S.routines.map((r,ri)=>`<div class="qr"><span class="ic${ri%2?' b':''}" aria-hidden="true">${esc((r.name||'ع').trim().charAt(0))}</span><div><b>${esc(r.name)}</b><span class="sub">${r.ex.length} تمارين · ${r.ex.reduce((a,x)=>a+x.n,0)} مجموعة</span></div><button class="btn pri go" data-act="startR" data-id="${esc(r.id)}">ابدأ</button></div>`).join('')+'</div>':''}
+  <button class="btn wide addr" data-act="newR">+ روتين جديد</button>
+  ${last?`<h2 class="mh">ملخص آخر تمرين</h2>`+wCard(last):''}`}
 function vRoutines(){return `<button class="btn pri wide" data-act="newR" style="margin-bottom:14px">+ روتين جديد</button>`+(S.routines.map(r=>`<div class="card"><h3>${esc(r.name)}</h3><p class="sub">${r.ex.map(x=>esc(ex(x.e).n)+' ×'+x.n).join('، ')}</p><div class="acts"><button class="btn pri sm" data-act="startR" data-id="${esc(r.id)}">ابدأ</button><button class="btn sm" data-act="editR" data-id="${esc(r.id)}" style="background:var(--app)">تعديل</button><button class="btn sm ghost" data-act="delR" data-id="${esc(r.id)}" style="color:var(--red)">حذف</button></div></div>`).join('')||empty('ما عندك روتين للحين','سوّ روتين لأيامك، مثل صدر وتراي أو يوم الرجل'))}
 function wCard(w){const L=w.ex.slice(0,4).map(x=>`<li><span class="num">${x.s.length} ×</span> ${esc(ex(x.e).n)}</li>`).join('')+(w.ex.length>4?`<li class="sub">+${w.ex.length-4} تمارين ثانية</li>`:'');
   return `<button class="card" data-act="openW" data-id="${esc(w.id)}"><h3>${esc(w.name)}</h3><p class="sub">${esc(dateLine(w.start))}</p><div class="st"><span><b class="num">${dur(w.end-w.start)}</b>المدة</span><span><b class="num">${nf(vol(w))} كجم</b>الحجم</span><span><b class="num">${nsets(w)}</b>مجموعات</span></div><ul class="exl">${L}</ul></button>`}
@@ -426,6 +453,7 @@ function drawChart(){const fig=$('#fig');if(!fig)return;const s=fig.querySelecto
       `<text x="${L}" y="${H-8}" font-size="13" fill="var(--mute)">${sd(t0)}</text>`+(P.length>1?`<text x="${W-R}" y="${H-8}" text-anchor="end" font-size="13" fill="var(--mute)">${sd(t1)}</text>`:'')};
   if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(fig);draw()}
 
+function lastNote(id){for(const w of S.workouts){const x=w.ex.find(y=>y.e===id&&y.note);if(x)return x.note}return ''}
 function prevEx(id){for(const w of S.workouts){const x=w.ex.find(y=>y.e===id);if(x)return x}return null}
 function prCheck(x,j){const E=ex(x.e),st=x.s[j],w=+st.w;if(E.t===2||st.k==='w'||!(w>0))return;
   let best=0,last=0;for(const o of S.workouts){if(o.sm)continue;const y=o.ex.find(z=>z.e===x.e);if(!y)continue;const top=Math.max(0,...y.s.filter(z=>z[2]!=='w').map(z=>z[0]));if(!last)last=top;best=Math.max(best,top)}
@@ -437,7 +465,7 @@ function cheer(t,sub,big){const el=$('#cheer');el.querySelector('b').textContent
 function prevSets(id){const x=prevEx(id);return x?x.s:null}
 function newSets(id,n){const p=prevSets(id);return Array.from({length:n||(p?p.length:3)},(_,j)=>({w:'',r:'',d:false,k:p&&p[j]&&p[j][2]||''}))}
 function defName(){const h=new Date().getHours();return h<12?'تمرين الصبح':h<17?'تمرين العصر':'تمرين الليل'}
-function startW(src){if(S.active){openWk();return}S.active={name:src?src.name:defName(),rid:src&&src.id&&S.routines.some(r=>r.id===src.id)?src.id:null,start:Date.now(),ex:src?src.ex.map(x=>({e:x.e,s:newSets(x.e,x.n||(x.s&&x.s.length)),note:'',rest:x.rest!=null?x.rest:null,ss:x.ss||null})):[]};save(true);openWk()}
+function startW(src){if(S.active){openWk();return}S.active={name:src?src.name:defName(),rid:src&&src.id&&S.routines.some(r=>r.id===src.id)?src.id:null,start:Date.now(),ex:src?src.ex.map(x=>({e:x.e,s:newSets(x.e,x.n||(x.s&&x.s.length)),note:lastNote(x.e),rest:x.rest!=null?x.rest:null,ss:x.ss||null})):[]};save(true);openWk()}
 function openWk(){$('#wkO').hidden=false;document.body.style.overflow='hidden';renderWk();renderMini()}
 function minWk(){$('#wkO').hidden=true;document.body.style.overflow='';renderAll()}
 const restOf=x=>x.rest!=null?x.rest:S.set.rest;
@@ -452,10 +480,11 @@ function renderWk(){const a=S.active;if(!a)return;const box=$('#wkS'),sc=box.scr
   ${a.ex.map(exBlock).join('')||empty('ضيف أول تمرين','اختار من المكتبة أو ضيف تمرينك الخاص')}
   <button class="btn blue wide" data-act="addEx" style="margin-top:8px">+ ضيف تمرين</button>${a.ex.length>1?'<button class="btn wide" data-act="order" style="margin-top:10px">رتّب التمارين</button>':''}<button class="btn wide" style="margin-top:10px;color:var(--red)" data-act="discW">كنسل التمرين</button><div style="height:110px"></div>`;
   box.scrollTop=sc}
-function exBlock(x,i){const E=ex(x.e),px=prevEx(x.e),pv=px&&px.s,ssc=x.ss?ssColor(x.ss):'';let n=0;
+function notePh(E){return E.eq==='cable'?'ارتفاع الكيبل… مثل: رقم 8':E.eq==='machine'?'إعداد الجهاز… مثل: المقعد على رقم 4':(E.eq==='db'||E.eq==='bar')?'درجة الكرسي أو مكانك… مثل: الكرسي على 30°':'اكتب أي شي تبي تتذكره المرة الجاية'}
+function exBlock(x,i){const E=ex(x.e),px=prevEx(x.e),pv=px&&px.s,ssc=x.ss?ssColor(x.ss):'';let n=0;if(x.note===undefined){const ln=lastNote(x.e);if(ln)x.note=ln}
   return `<section class="ex${x.ss?' ss':''}"${x.ss?` style="--ssc:${ssc}"`:''}>${x.ss?'<span class="sstag">سوبر ست</span>':''}<div class="exh"><button class="thb" data-act="info" data-id="${esc(E.id)}" aria-label="طريقة ${esc(E.n)}">${thumb(E)}</button><div style="flex:1"><h3>${esc(E.n)}</h3><span class="en">${MU[E.m][0]} · ${EQ[E.eq]}</span></div><button class="btn sm more" data-act="exMenu" data-i="${i}" aria-label="خيارات ${esc(E.n)}">⋯</button></div>
   <div class="exbar"><button class="pill" data-act="exRest" data-i="${i}">راحة: <b class="num">${restTxt(restOf(x))}</b></button>${canPlates(E)?`<button class="pill" data-act="plates" data-i="${i}">حاسبة الأقراص</button>`:''}</div>
-  <textarea class="note" rows="1" data-i="${i}" data-f="note" placeholder="${px&&px.note?esc('آخر ملاحظة: '+px.note):'ملاحظة… مثل: المقعد على رقم 4'}" aria-label="ملاحظة ${esc(E.n)}">${esc(x.note||'')}</textarea>
+  <label class="setup"><span class="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>إعدادات الجهاز</span><textarea class="note" rows="1" data-i="${i}" data-f="note" placeholder="${notePh(E)}" aria-label="إعدادات الجهاز، ${esc(E.n)}">${esc(x.note||'')}</textarea></label>
   <table class="sets"><thead><tr><th>#</th><th>السابق</th><th>${E.t?'+كجم':'كجم'}</th><th>${E.t===2?'ثانية':'عدات'}</th><th><span class="vh">تم</span></th></tr></thead><tbody>
   ${x.s.map((s,j)=>{const p=pv&&pv[j],k=s.k||'';if(!k)n++;return `<tr class="${s.d?'d':''}"><td><button class="sk k${k||'n'}" data-act="kind" data-i="${i}" data-j="${j}" aria-label="نوع المجموعة: ${KT[k][1]}">${k?KT[k][0]:n}</button></td><td class="prev num" dir="ltr">${p?nf(p[0])+'×'+p[1]:'—'}</td><td><input inputmode="decimal" class="num" data-i="${i}" data-j="${j}" data-f="w" value="${esc(s.w)}" placeholder="${p?nf(p[0]):''}" aria-label="الوزن، مجموعة ${j+1}"></td><td><input inputmode="numeric" class="num" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="${p?p[1]:''}" aria-label="العدات، مجموعة ${j+1}"></td><td><button class="chk" data-act="tick" data-i="${i}" data-j="${j}" aria-pressed="${s.d}" aria-label="خلصت المجموعة ${j+1}">${CHK}</button></td></tr>`}).join('')}
   </tbody></table><div class="exf"><button class="btn sm ghost" data-act="addSet" data-i="${i}">+ مجموعة</button>${x.s.length>1?`<button class="btn sm ghost" data-act="rmSet" data-i="${i}" style="color:var(--mute)">− آخر مجموعة</button>`:''}</div></section>`}
@@ -678,7 +707,7 @@ document.addEventListener('click',async e=>{
     case 'restS':stopRest();break;
     case 'openW':openW(id);break;
     case 'region':bodyR=bodyR===b.dataset.r?null:b.dataset.r;renderAll();if(bodyR){const h=document.querySelector('#view .mh');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}break;
-    case 'addTo':if(S.active){S.active.ex.push({e:id,s:newSets(id),note:'',rest:null,ss:null});save();toast('انضاف للتمرين');}break;
+    case 'addTo':if(S.active){S.active.ex.push({e:id,s:newSets(id),note:lastNote(id),rest:null,ss:null});save();toast('انضاف للتمرين');}break;
     case 'info':info(id);break;
     case 'closeM':closeM();break;
     case 'repeatW':{const w=S.workouts.find(x=>x.id===id);if(w){closeM();startW({name:w.name,ex:w.ex.map(x=>({e:x.e,n:x.s.length,rest:x.rest,ss:x.ss}))})}break}
